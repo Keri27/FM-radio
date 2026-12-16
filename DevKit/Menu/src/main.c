@@ -343,7 +343,11 @@ int main(void)
         {
           gpio_write_high(&PORTB, SD1);
           gpio_write_low(&PORTC, SD2);
-          SI4703_SetVolume(2); // safe volume
+
+          volume = 2;
+          SI4703_SetVolume(volume); // safe volume
+          eeprom_update_byte(&ee_volume, volume); // save value to EEPROM
+
           SI4703_SetMono(0); // switch to stereo (depends on quality of the received signal)
           display_changeAudioOutput(output = 1);
           eeprom_update_byte(&ee_output, output);
