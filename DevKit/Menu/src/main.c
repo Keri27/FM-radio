@@ -297,6 +297,7 @@ int main(void)
         }
       }
       /* Screen 1: Volume settings */
+      // Si4703 has 16 volume levels (0-15); FM radio uses 0, 1, 3, 5, 7, 9, 11, 13, 15 (0 stands for mute)
       else if (screen == 1)
       {
         /* Increase volume */
@@ -344,7 +345,7 @@ int main(void)
           gpio_write_high(&PORTB, SD1);
           gpio_write_low(&PORTC, SD2);
 
-          volume = 2;
+          volume = 5;
           SI4703_SetVolume(volume); // safe volume
           eeprom_update_byte(&ee_volume, volume); // save value to EEPROM
 
